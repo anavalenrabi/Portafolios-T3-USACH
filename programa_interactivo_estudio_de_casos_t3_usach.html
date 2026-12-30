@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación de Portafolios · Estudio de Casos T3 | Publicidad USACH</title>
+  <style>
+    /* =====================================================================
+       VARIABLES DE DISEÑO INSTITUCIONAL USACH (WCAG AA+)
+       ===================================================================== */
+    :root {
+      --navy-deep: #0B2545;
+      --navy: #002F6C;
+      --navy-soft: #163E73;
+      --orange: #EA7600;
+      --orange-dark: #C86300;
+      --amber: #F59E0B;
+      --amber-light: #FEF3C7;
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF1F7;
+      --text: #111827;
+      --text-muted: #4B5563;
+      --border: #D5DCE6;
+      --success: #0F766E;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.12);
+      --shadow-lg: 0 20px 44px rgba(11, 37, 69, 0.18);
+      --max-w: 1180px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Enlace de salto accesible */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--orange);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* =====================================================================
+       NAVEGACIÓN SUPERIOR
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 37, 69, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(234, 118, 0, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-text small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #CBD5E1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      outline: none;
+    }
+
+    /* =====================================================================
+       HERO / PORTADA
+       ===================================================================== */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(234, 118, 0, 0.26), transparent 42%),
+        radial-gradient(circle at 10% 85%, rgba(22, 62, 115, 0.7), transparent 50%),
+        linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 65%, #083366 100%);
+      color: #fff;
+      padding: 56px 20px 64px;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FDE68A;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      color: #E2E8F0;
+      max-width: 60ch;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FCD34D;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .meta-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(234, 118, 0, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover {
+      background: var(--navy-deep);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--navy-deep);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #E2E8F0;
+    }
+
+    /* Tarjeta de cuenta regresiva */
+    .countdown-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .countdown-title {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FCD34D;
+      font-weight: 700;
+    }
+
+    .countdown-desc {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .cd-box {
+      background: rgba(11, 37, 69, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px 6px;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    .countdown-status {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #FDE68A;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       SECCIONES GENERALES
+       ===================================================================== */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    section {
+      padding-top: 56px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 66ch;
+    }
+
+    /* =====================================================================
+       CRONOGRAMA INTERACTIVO
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy-deep);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 132px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .timeline-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .timeline-item.starred {
+      border-left-color: var(--orange);
+      background: #FFFBF5;
+    }
+    .timeline-item.hidden {
+      display: none;
+    }
+
+    .tl-time {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-body h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .tl-stage {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--navy);
+    }
+    .tl-stage[data-stage="Presentaciones"] {
+      background: #E0F2FE;
+      color: #075985;
+    }
+    .tl-stage[data-stage="Cóctel"] {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    .tl-stage[data-stage="Pausa"] {
+      background: #ECFDF5;
+      color: #065F46;
+    }
+
+    .star-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--navy-deep);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .star-btn[aria-pressed="true"] {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    /* =====================================================================
+       GALERÍA DE LOS 5 PORTAFOLIOS
+       ===================================================================== */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .case-art {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--navy-deep);
+      display: block;
+      overflow: hidden;
+    }
+    .case-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .case-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .case-tags {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      background: #E6EEF8;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .theme-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .case-content h3 {
+      margin: 0 0 8px;
+      font-size: 1.16rem;
+      color: var(--navy-deep);
+      line-height: 1.25;
+    }
+
+    .case-content p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .members-preview {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #E5E9F0;
+    }
+    .members-preview strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    /* =====================================================================
+       CÓMO LLEGAR
+       ===================================================================== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .loc-detail {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .loc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #E6EEF8;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+    .loc-detail h3 {
+      margin: 0 0 2px;
+      font-size: 0.95rem;
+      color: var(--navy-deep);
+    }
+    .loc-detail p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .map-frame-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 340px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      flex: 1;
+    }
+
+    .map-caption {
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       COMPARTIR EVENTO (ANTI-404)
+       ===================================================================== */
+    .share-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .public-url-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .public-url-box label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .public-url-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #BFC9D9;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+    .public-url-box input:focus {
+      outline: 2px solid var(--orange);
+      border-color: var(--orange);
+    }
+
+    .helper-text {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .temp-url-warning {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #92400E;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+    .temp-url-warning.visible {
+      display: block;
+    }
+
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       MODAL DE CASO Y CUADERNO DE NOTAS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-art {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      overflow: hidden;
+      background: var(--navy-deep);
+      position: relative;
+    }
+    .modal-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(11, 37, 69, 0.85);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover {
+      background: var(--orange);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body h3 {
+      margin: 6px 0 10px;
+      font-size: 1.45rem;
+      color: var(--navy-deep);
+    }
+
+    .modal-members {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .modal-members li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    .notes-area label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+    .notes-area textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #BFC9D9;
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+    .notes-area textarea:focus {
+      outline: 2px solid var(--orange);
+      border-color: var(--orange);
+    }
+    .notes-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       PIE DE PÁGINA
+       ===================================================================== */
+    footer {
+      background: var(--navy-deep);
+      color: #CBD5E1;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      border-top: 4px solid var(--orange);
+    }
+    footer strong {
+      color: #fff;
+    }
+
+    /* =====================================================================
+       NOTIFICACIÓN TOAST
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy-deep);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border-left: 4px solid var(--amber);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       RESPONSIVO
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .star-btn {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        padding: 40px 16px 48px;
+      }
+      main {
+        padding: 0 16px 48px;
+      }
+      .share-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio - Publicidad USACH">
+        <span class="brand-badge">T3</span>
+        <span class="brand-text">
+          <span>Publicidad USACH</span>
+          <small>Facultad Tecnológica</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#cronograma">Cronograma</a>
+        <a href="#portafolios">Portafolios</a>
+        <a href="#como-llegar">Cómo llegar</a>
+        <a href="#compartir">Compartir</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / PORTADA -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-pill">Evento Académico · Jueves 14 de enero de 2027</span>
+        <h1>Presentación de Portafolios · Estudio de Casos T3</h1>
+        <p class="hero-subtitle">Carrera de Publicidad · Facultad Tecnológica · Universidad de Santiago de Chile</p>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <div class="meta-label">Fecha y Horario</div>
+            <div class="meta-value">14 de enero de 2027 · 08:15 – 12:00 hrs</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Registro e Inicio</div>
+            <div class="meta-value">Registro 08:15 hrs · Inicio 08:30 hrs</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Sede</div>
+            <div class="meta-value">Auditorio Depto. de Ingeniería Industrial, USACH</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btnDownloadIcs">
+            Descargar Calendario (.ics)
+          </button>
+          <a href="#portafolios" class="btn btn-outline-light">
+            Ver los 5 Grupos
+          </a>
+        </div>
+      </div>
+
+      <aside class="countdown-card" aria-label="Cuenta regresiva hacia el evento">
+        <h2 class="countdown-title">Cuenta regresiva</h2>
+        <p class="countdown-desc">Hacia el registro del jueves 14 de enero de 2027 a las 08:15 hrs (hora de Chile).</p>
+        <div class="countdown-grid">
+          <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">Días</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">Horas</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">Min</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><span class="cd-lbl">Seg</span></div>
+        </div>
+        <div class="countdown-status" id="cdStatus">Incluye Cóctel de cierre a las 11:30 hrs</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido">
+    <!-- CRONOGRAMA INTERACTIVO -->
+    <section id="cronograma">
+      <div class="section-header">
+        <span class="section-kicker">Agenda de la Jornada</span>
+        <h2>Cronograma Interactivo (08:15 a 12:00 hrs)</h2>
+        <p>Filtra por etapa o destaca tus bloques favoritos. Las marcas se guardan automáticamente en tu dispositivo.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar cronograma por etapa">
+        <button type="button" class="filter-btn active" data-filter="Todas">Todas</button>
+        <button type="button" class="filter-btn" data-filter="Registro">Registro</button>
+        <button type="button" class="filter-btn" data-filter="Apertura">Apertura</button>
+        <button type="button" class="filter-btn" data-filter="Presentaciones">Presentaciones</button>
+        <button type="button" class="filter-btn" data-filter="Pausa">Pausa</button>
+        <button type="button" class="filter-btn" data-filter="Cóctel">Cóctel</button>
+      </div>
+
+      <div class="timeline" id="timelineList"></div>
+    </section>
+
+    <!-- GALERÍA DE PORTAFOLIOS -->
+    <section id="portafolios">
+      <div class="section-header">
+        <span class="section-kicker">Equipos Expositores</span>
+        <h2>Galería de los 5 Portafolios de Estudio de Casos</h2>
+        <p>Explora las temáticas abordadas por cada grupo. Abre cualquier tarjeta para ver el detalle completo y tomar notas o preguntas en vivo.</p>
+      </div>
+
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+
+    <!-- CÓMO LLEGAR -->
+    <section id="como-llegar">
+      <div class="section-header">
+        <span class="section-kicker">Ubicación y Accesos</span>
+        <h2>Cómo Llegar</h2>
+        <p>Auditorio del Departamento de Ingeniería Industrial – Universidad de Santiago de Chile.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-card">
+          <div>
+            <div class="loc-detail">
+              <div class="loc-icon" aria-hidden="true">📍</div>
+              <div>
+                <h3>Dirección referencial</h3>
+                <p>Av. Víctor Jara 3769, Estación Central, Santiago. Auditorio del Departamento de Ingeniería Industrial, Campus USACH.</p>
+              </div>
+            </div>
+            <div class="loc-detail">
+              <div class="loc-icon" aria-hidden="true">🚇</div>
+              <div>
+                <h3>Metro de Santiago</h3>
+                <p>Estación <strong>Universidad de Santiago (Línea 1)</strong>, a pocos minutos caminando hacia el campus.</p>
+              </div>
+            </div>
+            <div class="loc-detail">
+              <div class="loc-icon" aria-hidden="true">⏰</div>
+              <div>
+                <h3>Recomendación de llegada</h3>
+                <p>El registro y acreditación comienzan a las <strong>08:15 hrs</strong>. Te sugerimos llegar con 10 minutos de anticipación.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-navy" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=-33.4508,-70.6865">
+              Abrir en Google Maps
+            </a>
+            <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?ll=-33.4508,-70.6865&navigate=yes">
+              Ir con Waze
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            title="Mapa del Departamento de Ingeniería Industrial USACH"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-70.6925%2C-33.4542%2C-70.6805%2C-33.4474&layer=mapnik&marker=-33.4508%2C-70.6865">
+          </iframe>
+          <div class="map-caption">
+            <span>Coordenadas: -33.4508, -70.6865</span>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=-33.4508&mlon=-70.6865#map=17/-33.4508/-70.6865" style="color:var(--navy); font-weight:700;">Ver mapa ampliado ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARTIR EVENTO -->
+    <section id="compartir">
+      <div class="section-header">
+        <span class="section-kicker">Difusión</span>
+        <h2>Comparte este Programa</h2>
+        <p>Envía la invitación completa con horario, lugar, los 5 grupos y mapa de acceso a otras plataformas sin enlaces rotos.</p>
+      </div>
+
+      <div class="share-card">
+        <div class="public-url-box">
+          <label for="publicUrlInput">Enlace público del evento (opcional)</label>
+          <input
+            type="url"
+            id="publicUrlInput"
+            placeholder="Ej: https://anavalenrabi.github.io/Portafolios-T3-USACH/"
+            autocomplete="url"
+          />
+          <p class="helper-text">
+            Si ya publicaste este programa en GitHub Pages o Netlify, pega aquí su dirección pública. Se guardará automáticamente en este navegador y se incluirá al compartir.
+          </p>
+          <div class="temp-url-warning" id="tempUrlWarning">
+            Vista previa temporal detectada: no se compartirá la dirección actual del navegador para evitar errores 404. Se enviará la invitación completa con el enlace a Google Maps.
+          </div>
+        </div>
+
+        <div class="share-buttons">
+          <button type="button" class="btn btn-primary" id="btnNativeShare">Compartir</button>
+          <button type="button" class="btn btn-navy" id="btnCopyInvite">Copiar invitación completa</button>
+          <a class="btn btn-secondary" id="btnWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn-secondary" id="btnLinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" id="btnTwitter" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="btn btn-secondary" id="btnEmail">Correo electrónico</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <strong>Presentación de Portafolios · Estudio de Casos T3</strong><br />
+    Carrera de Publicidad · Facultad Tecnológica · Universidad de Santiago de Chile (USACH)<br />
+    Jueves 14 de enero de 2027 · Auditorio del Departamento de Ingeniería Industrial
+  </footer>
+
+  <!-- MODAL DE CASO Y NOTAS -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-art" id="modalArt">
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Cerrar detalle del caso">&times;</button>
+      </div>
+      <div class="modal-body">
+        <span class="group-badge" id="modalGroupBadge"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" style="color:var(--text-muted); margin-top:0;"></p>
+        <strong style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--navy);">Integrantes del equipo</strong>
+        <ul class="modal-members" id="modalMembers"></ul>
+
+        <div class="notes-area">
+          <label for="caseNotes">Cuaderno de notas y preguntas en vivo</label>
+          <textarea id="caseNotes" placeholder="Escribe aquí tus observaciones, comentarios o preguntas para este grupo..."></textarea>
+          <div class="notes-meta">
+            <span id="notesSavedStatus">Guardado automáticamente en este navegador.</span>
+            <button type="button" class="btn btn-secondary" id="btnClearNotes" style="padding:5px 10px; font-size:0.76rem;">Limpiar nota</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       DATOS EXACTOS DEL PROGRAMA T3
+       ===================================================================== */
+    const TIMELINE_DATA = [
+      { id: 't1', time: '08:15 – 08:30', title: 'Registro y acreditación', stage: 'Registro' },
+      { id: 't2', time: '08:30 – 08:45', title: 'Apertura y bienvenida institucional', stage: 'Apertura' },
+      { id: 't3', time: '08:45 – 09:15', title: 'Grupo 1 – Residuos Textiles en Alto Hospicio', stage: 'Presentaciones' },
+      { id: 't4', time: '09:15 – 09:45', title: 'Grupo 2 – Ausentismo Escolar Crónico', stage: 'Presentaciones' },
+      { id: 't5', time: '09:45 – 10:15', title: 'Grupo 3 – Apuestas Online en Jóvenes', stage: 'Presentaciones' },
+      { id: 't6', time: '10:15 – 10:30', title: 'Pausa activa / café breve', stage: 'Pausa' },
+      { id: 't7', time: '10:30 – 11:00', title: 'Grupo 4 – Incendios Forestales en la Interfaz Urbano-forestal', stage: 'Presentaciones' },
+      { id: 't8', time: '11:00 – 11:30', title: 'Grupo 5 – Violencia Digital de Género en Adolescentes', stage: 'Presentaciones' },
+      { id: 't9', time: '11:30 – 12:00', title: 'Palabras de cierre y Cóctel', stage: 'Cóctel' }
+    ];
+
+    const CASES_DATA = [
+      {
+        id: 'grupo1',
+        group: 'Grupo 1',
+        theme: 'Economía Circular',
+        color: '#0F766E',
+        title: 'Residuos Textiles en Alto Hospicio',
+        members: ['Valentina Concha', 'Mª Esperanza Allendes', 'Benjamín González', 'Martina Álvarez'],
+        desc: 'Desafío socioambiental frente a la acumulación de ropa desechada en el desierto. El caso aborda estrategias comunicacionales para impulsar la economía circular y el consumo responsable.',
+        svg: `
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de paisaje desértico con prendas textiles acumuladas">
+            <defs>
+              <linearGradient id="g1sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0B2545"/><stop offset="100%" stop-color="#EA7600"/>
+              </linearGradient>
+              <linearGradient id="g1sand" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g1sky)"/>
+            <circle cx="510" cy="88" r="44" fill="#FEF3C7" opacity="0.92"/>
+            <path d="M0 245 Q150 175 310 230 T640 210 L640 360 L0 360 Z" fill="url(#g1sand)"/>
+            <path d="M0 278 Q190 220 390 270 T640 250 L640 360 L0 360 Z" fill="#92400E" opacity="0.72"/>
+            <path d="M115 270 L175 215 L235 235 L290 205 L355 245 L410 228 L465 275 Z" fill="#1E293B" opacity="0.88"/>
+            <path d="M148 258 L195 225 L220 258 Z" fill="#0F766E"/>
+            <path d="M232 252 L282 214 L320 255 Z" fill="#38BDF8"/>
+            <path d="M300 258 L352 232 L386 266 Z" fill="#E11D48"/>
+            <path d="M358 262 L408 236 L442 270 Z" fill="#FDE68A"/>
+            <circle cx="110" cy="110" r="34" fill="rgba(255,255,255,0.12)" stroke="#FDE68A" stroke-width="4" stroke-dasharray="14 8"/>
+            <path d="M98 110 L110 98 L122 110 M110 98 L110 124" stroke="#FDE68A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'grupo2',
+        group: 'Grupo 2',
+        theme: 'Educación',
+        color: '#0369A1',
+        title: 'Ausentismo Escolar Crónico',
+        members: ['Alondra Díaz', 'Yornier Castillo', 'Paula Guarda', 'Belén Esparza'],
+        desc: 'Análisis de las barreras sociales, familiares y territoriales que afectan la asistencia continua. Propone comunicación preventiva enfocada en el derecho a la educación y la permanencia escolar.',
+        svg: `
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de mochila escolar, reloj, calendario y camino hacia la escuela">
+            <defs>
+              <linearGradient id="g2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#002F6C"/><stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g2bg)"/>
+            <path d="M0 295 L280 215 L360 215 L640 295 L640 360 L0 360 Z" fill="#0B2545" opacity="0.55"/>
+            <path d="M292 360 L316 218 L324 218 L348 360 Z" fill="#FDE68A" opacity="0.88"/>
+            <rect x="245" y="135" width="150" height="86" rx="6" fill="#F8FAFC"/>
+            <polygon points="232,138 320,86 408,138" fill="#EA7600"/>
+            <rect x="302" y="170" width="36" height="51" rx="4" fill="#002F6C"/>
+            <rect x="262" y="156" width="26" height="22" rx="3" fill="#38BDF8"/>
+            <rect x="352" y="156" width="26" height="22" rx="3" fill="#38BDF8"/>
+            <rect x="92" y="128" width="94" height="106" rx="20" fill="#F59E0B"/>
+            <rect x="108" y="156" width="62" height="54" rx="10" fill="#D97706"/>
+            <path d="M120 128 C120 100 158 100 158 128" fill="none" stroke="#FEF3C7" stroke-width="8"/>
+            <circle cx="510" cy="112" r="46" fill="#FFFFFF" opacity="0.95"/>
+            <circle cx="510" cy="112" r="39" fill="none" stroke="#002F6C" stroke-width="4"/>
+            <path d="M510 112 L510 86 M510 112 L530 122" stroke="#EA7600" stroke-width="5" stroke-linecap="round"/>
+            <rect x="466" y="190" width="88" height="72" rx="8" fill="#FFFFFF"/>
+            <rect x="466" y="190" width="88" height="22" rx="8" fill="#EA7600"/>
+            <circle cx="488" cy="232" r="5" fill="#002F6C"/><circle cx="510" cy="232" r="5" fill="#002F6C"/><circle cx="532" cy="232" r="5" fill="#0F766E"/>
+          </svg>`
+      },
+      {
+        id: 'grupo3',
+        group: 'Grupo 3',
+        theme: 'Prevención Digital',
+        color: '#B45309',
+        title: 'Apuestas Online en Jóvenes',
+        members: ['Mª de Los Ángeles Miranda', 'Florencia Maroevich', 'Pedro Venegas', 'Martina López'],
+        desc: 'Investigación sobre el impacto de las plataformas de apuestas en línea en audiencias juveniles. Pone el foco en la prevención, la autorregulación y la alfabetización digital crítica.',
+        svg: `
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de smartphone con dados, fichas, alertas y gráfica de riesgo">
+            <defs>
+              <linearGradient id="g3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0B2545"/><stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g3bg)"/>
+            <rect x="228" y="34" width="184" height="292" rx="26" fill="#0F172A" stroke="#94A3B8" stroke-width="5"/>
+            <rect x="244" y="64" width="152" height="222" rx="12" fill="#1E293B"/>
+            <polyline points="258,245 290,210 318,224 352,170 382,192" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="258,245 290,210 318,224 352,170 382,192" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="268" y="92" width="54" height="54" rx="10" fill="#F8FAFC" transform="rotate(-10 295 119)"/>
+            <circle cx="282" cy="106" r="4.5" fill="#0B2545"/><circle cx="308" cy="130" r="4.5" fill="#0B2545"/><circle cx="295" cy="118" r="4.5" fill="#EA7600"/>
+            <circle cx="138" cy="175" r="44" fill="#EA7600" stroke="#FEF3C7" stroke-width="6" stroke-dasharray="14 10"/>
+            <circle cx="138" cy="175" r="24" fill="#0B2545"/>
+            <polygon points="500,98 552,188 448,188" fill="#F59E0B" stroke="#FEF3C7" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="496" y="128" width="8" height="32" rx="4" fill="#0B2545"/>
+            <circle cx="500" cy="173" r="5" fill="#0B2545"/>
+            <circle cx="512" cy="245" r="32" fill="#DC2626" opacity="0.88" stroke="#FFFFFF" stroke-width="4"/>
+            <path d="M498 245 L526 245 M512 231 L512 259" stroke="#fff" stroke-width="5" transform="rotate(45 512 245)"/>
+          </svg>`
+      },
+      {
+        id: 'grupo4',
+        group: 'Grupo 4',
+        theme: 'Gestión de Riesgo',
+        color: '#C2410C',
+        title: 'Incendios Forestales en la Interfaz Urbano-forestal',
+        members: ['Mariajose Araya', 'Paula Meza', 'Catalina Cruz', 'Romyna Villarroel'],
+        desc: 'Desafío crítico en zonas donde conviven bosque y ciudad. El estudio aborda la comunicación preventiva, la gestión del riesgo de desastres y el cuidado comunitario del entorno.',
+        svg: `
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de pinos y cerro con llamas junto a viviendas urbanas y escudo de prevención">
+            <defs>
+              <linearGradient id="g4sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0B2545"/><stop offset="65%" stop-color="#7C2D12"/><stop offset="100%" stop-color="#EA7600"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g4sky)"/>
+            <path d="M0 240 Q140 120 290 225 L340 360 L0 360 Z" fill="#14532D"/>
+            <path d="M260 280 Q440 220 640 270 L640 360 L260 360 Z" fill="#1E293B"/>
+            <polygon points="88,248 118,162 148,248" fill="#065F46"/>
+            <polygon points="138,238 172,140 206,238" fill="#047857"/>
+            <path d="M205 245 C180 185 245 140 232 95 C270 130 285 180 258 245 Z" fill="#F59E0B"/>
+            <path d="M218 245 C206 205 240 175 234 146 C256 172 262 206 248 245 Z" fill="#FEF08A"/>
+            <line x1="330" y1="80" x2="330" y2="330" stroke="#F8FAFC" stroke-width="5" stroke-dasharray="12 10"/>
+            <rect x="380" y="218" width="84" height="72" fill="#E2E8F0"/>
+            <polygon points="370,220 422,182 474,220" fill="#002F6C"/>
+            <rect x="406" y="246" width="24" height="44" fill="#EA7600"/>
+            <rect x="488" y="232" width="76" height="58" fill="#CBD5E1"/>
+            <polygon points="480,234 526,198 572,234" fill="#0B2545"/>
+            <path d="M510 86 L554 104 V140 C554 168 534 188 510 198 C486 188 466 168 466 140 V104 Z" fill="#0F766E" stroke="#F8FAFC" stroke-width="4"/>
+            <path d="M492 142 L505 155 L530 128" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+      },
+      {
+        id: 'grupo5',
+        group: 'Grupo 5',
+        theme: 'Derechos Digitales',
+        color: '#6D28D9',
+        title: 'Violencia Digital de Género en Adolescentes',
+        members: ['Martina Higuera', 'Anahis Flores', 'Ybrana Urosa', 'Sofía Meneses'],
+        desc: 'Enfoque comunicacional para visibilizar y prevenir la violencia de género en entornos digitales juveniles, promoviendo la convivencia respetuosa, el autocuidado y los derechos digitales.',
+        svg: `
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de smartphone con burbujas de chat, candado de protección digital y lazo violeta">
+            <defs>
+              <linearGradient id="g5bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0B2545"/><stop offset="100%" stop-color="#5B21B6"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#g5bg)"/>
+            <rect x="236" y="42" width="168" height="276" rx="24" fill="#0F172A" stroke="#C4B5FD" stroke-width="4"/>
+            <rect x="252" y="70" width="136" height="214" rx="12" fill="#1E1B4B"/>
+            <rect x="268" y="96" width="90" height="34" rx="10" fill="#7C3AED"/>
+            <rect x="282" y="144" width="90" height="34" rx="10" fill="#38BDF8"/>
+            <rect x="268" y="192" width="76" height="34" rx="10" fill="#E9D5FF"/>
+            <path d="M510 92 L554 110 V146 C554 176 534 198 510 208 C486 198 466 176 466 146 V110 Z" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="4"/>
+            <rect x="492" y="140" width="36" height="30" rx="6" fill="#FFFFFF"/>
+            <path d="M498 140 V128 A12 12 0 0 1 522 128 V140" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+            <path d="M126 246 C100 185 88 128 126 112 C164 128 152 185 126 246 Z" fill="none" stroke="#C4B5FD" stroke-width="18" stroke-linecap="round"/>
+            <path d="M104 205 L148 264 M148 205 L104 264" stroke="#A78BFA" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="126" cy="112" r="10" fill="#FDE68A"/>
+          </svg>`
+      }
+    ];
+
+    const EVENT_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=-33.4508,-70.6865';
+    const STORAGE_STARS = 'usach_t3_starred_blocks_v1';
+    const STORAGE_PUBLIC_URL = 'usach_t3_public_url_v1';
+    const STORAGE_NOTES_PREFIX = 'usach_t3_note_';
+
+    /* =====================================================================
+       UTILIDADES
+       ===================================================================== */
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function isTempUrl(url) {
+      const lower = (url || '').toLowerCase();
+      return (
+        lower.includes('googleusercontent.com') ||
+        lower.startsWith('blob:') ||
+        lower.startsWith('file:') ||
+        lower.includes('localhost') ||
+        lower.includes('127.0.0.1')
+      );
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      return new Promise((resolve) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+        resolve();
+      });
+    }
+
+    /* =====================================================================
+       CUENTA REGRESIVA (14 ENERO 2027, 08:15 HRS CHILE -03:00)
+       ===================================================================== */
+    const TARGET_DATE = new Date('2027-01-14T08:15:00-03:00').getTime();
+    function updateCountdown() {
+      const diff = TARGET_DATE - Date.now();
+      const status = document.getElementById('cdStatus');
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        status.textContent = '¡La jornada ha comenzado o ya finalizó!';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =====================================================================
+       DESCARGA DE CALENDARIO (.ICS)
+       ===================================================================== */
+    document.getElementById('btnDownloadIcs').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Publicidad USACH//Estudio de Casos T3//ES',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:portafolios-t3-usach-20270114@usach.cl',
+        'DTSTAMP:20261230T113000Z',
+        'DTSTART:20270114T111500Z',
+        'DTEND:20270114T150000Z',
+        'SUMMARY:Presentación de Portafolios · Estudio de Casos T3 (Publicidad USACH)',
+        'DESCRIPTION:Registro: 08:15 hrs. Inicio: 08:30 hrs. Presentación de 5 grupos y Cóctel de cierre a las 11:30 hrs. Carrera de Publicidad, Facultad Tecnológica USACH.',
+        'LOCATION:Auditorio del Departamento de Ingeniería Industrial, Av. Víctor Jara 3769, Estación Central, Santiago, Chile',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Portafolios-Estudio-de-Casos-T3-USACH.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo de calendario (.ics) descargado.');
+    });
+
+    /* =====================================================================
+       CRONOGRAMA INTERACTIVO
+       ===================================================================== */
+    let starred = new Set(JSON.parse(localStorage.getItem(STORAGE_STARS) || '[]'));
+    let activeFilter = 'Todas';
+    const timelineEl = document.getElementById('timelineList');
+
+    function renderTimeline() {
+      timelineEl.innerHTML = '';
+      TIMELINE_DATA.forEach((item) => {
+        const isStarred = starred.has(item.id);
+        const hidden = activeFilter !== 'Todas' && item.stage !== activeFilter;
+        const row = document.createElement('article');
+        row.className = `timeline-item${isStarred ? ' starred' : ''}${hidden ? ' hidden' : ''}`;
+        row.innerHTML = `
+          <div class="tl-time">${item.time} hrs</div>
+          <div class="tl-body">
+            <h3>${item.title}</h3>
+            <span class="tl-stage" data-stage="${item.stage}">${item.stage}</span>
+          </div>
+          <button type="button" class="star-btn" aria-pressed="${isStarred}">
+            ${isStarred ? '★ Destacado' : '☆ Destacar'}
+          </button>
+        `;
+        row.querySelector('.star-btn').addEventListener('click', () => {
+          if (starred.has(item.id)) {
+            starred.delete(item.id);
+            showToast('Bloque quitado de destacados.');
+          } else {
+            starred.add(item.id);
+            showToast('Bloque destacado.');
+          }
+          localStorage.setItem(STORAGE_STARS, JSON.stringify([...starred]));
+          renderTimeline();
+        });
+        timelineEl.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderTimeline();
+      });
+    });
+    renderTimeline();
+
+    /* =====================================================================
+       GALERÍA DE PORTAFOLIOS Y MODAL DE NOTAS
+       ===================================================================== */
+    const casesGrid = document.getElementById('casesGrid');
+    const modal = document.getElementById('caseModal');
+    const modalArt = document.getElementById('modalArt');
+    const modalGroupBadge = document.getElementById('modalGroupBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalMembers = document.getElementById('modalMembers');
+    const caseNotes = document.getElementById('caseNotes');
+    const notesSavedStatus = document.getElementById('notesSavedStatus');
+    let currentCaseId = null;
+
+    CASES_DATA.forEach((c) => {
+      const card = document.createElement('article');
+      card.className = 'case-card';
+      card.innerHTML = `
+        <div class="case-art">${c.svg}</div>
+        <div class="case-content">
+          <div class="case-tags">
+            <span class="group-badge">${c.group}</span>
+            <span class="theme-badge" style="background:${c.color}">${c.theme}</span>
+          </div>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <div class="members-preview">
+            <strong>Integrantes</strong>
+            ${c.members.join(' · ')}
+          </div>
+          <button type="button" class="btn btn-navy" style="width:100%;">Ver caso y tomar notas</button>
+        </div>
+      `;
+      card.querySelector('button').addEventListener('click', () => openModal(c));
+      casesGrid.appendChild(card);
+    });
+
+    function openModal(c) {
+      currentCaseId = c.id;
+      const oldSvg = modalArt.querySelector('svg');
+      if (oldSvg) oldSvg.remove();
+      modalArt.insertAdjacentHTML('afterbegin', c.svg);
+      modalGroupBadge.textContent = `${c.group} · ${c.theme}`;
+      modalTitle.textContent = c.title;
+      modalDesc.textContent = c.desc;
+      modalMembers.innerHTML = c.members.map((m) => `<li>${m}</li>`).join('');
+      caseNotes.value = localStorage.getItem(STORAGE_NOTES_PREFIX + c.id) || '';
+      notesSavedStatus.textContent = 'Guardado automáticamente en este navegador.';
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('btnCloseModal').focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      currentCaseId = null;
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    caseNotes.addEventListener('input', () => {
+      if (!currentCaseId) return;
+      localStorage.setItem(STORAGE_NOTES_PREFIX + currentCaseId, caseNotes.value);
+      notesSavedStatus.textContent = 'Guardado hace un momento.';
+    });
+
+    document.getElementById('btnClearNotes').addEventListener('click', () => {
+      if (!currentCaseId) return;
+      caseNotes.value = '';
+      localStorage.removeItem(STORAGE_NOTES_PREFIX + currentCaseId);
+      notesSavedStatus.textContent = 'Nota eliminada.';
+      showToast('Cuaderno de notas limpiado.');
+    });
+
+    /* =====================================================================
+       COMPARTIR EVENTO (ANTI-ERROR 404)
+       ===================================================================== */
+    const publicUrlInput = document.getElementById('publicUrlInput');
+    const tempUrlWarning = document.getElementById('tempUrlWarning');
+    publicUrlInput.value = localStorage.getItem(STORAGE_PUBLIC_URL) || '';
+
+    const currentIsTemp = isTempUrl(window.location.href);
+    if (currentIsTemp && !publicUrlInput.value.trim()) {
+      tempUrlWarning.classList.add('visible');
+    }
+
+    function getShareUrl() {
+      const custom = publicUrlInput.value.trim();
+      if (custom) return custom;
+      return currentIsTemp ? '' : window.location.href;
+    }
+
+    function buildInvitationText() {
+      const shareUrl = getShareUrl();
+      const lines = [
+        'Presentación de Portafolios · Estudio de Casos T3',
+        'Carrera de Publicidad · Facultad Tecnológica · Universidad de Santiago de Chile (USACH)',
+        'Fecha: Jueves 14 de enero de 2027',
+        'Horario: Registro 08:15 hrs | Inicio 08:30 hrs | Finalización y Cóctel 12:00 hrs',
+        'Lugar: Auditorio del Departamento de Ingeniería Industrial – USACH (Av. Víctor Jara 3769, Estación Central, Metro Universidad de Santiago L1)',
+        '',
+        'Grupos expositores:',
+        '1. Residuos Textiles en Alto Hospicio (Valentina Concha, Mª Esperanza Allendes, Benjamín González, Martina Álvarez)',
+        '2. Ausentismo Escolar Crónico (Alondra Díaz, Yornier Castillo, Paula Guarda, Belén Esparza)',
+        '3. Apuestas Online en Jóvenes (Mª de Los Ángeles Miranda, Florencia Maroevich, Pedro Venegas, Martina López)',
+        '4. Incendios Forestales en la Interfaz Urbano-forestal (Mariajose Araya, Paula Meza, Catalina Cruz, Romyna Villarroel)',
+        '5. Violencia Digital de Género en Adolescentes (Martina Higuera, Anahis Flores, Ybrana Urosa, Sofía Meneses)',
+        '',
+        `Mapa cómo llegar: ${EVENT_MAPS_URL}`
+      ];
+      if (shareUrl) {
+        lines.push(`Programa interactivo: ${shareUrl}`);
+      }
+      return lines.join('\n');
+    }
+
+    function updateShareLinks() {
+      const text = buildInvitationText();
+      const url = getShareUrl() || EVENT_MAPS_URL;
+      document.getElementById('btnWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      document.getElementById('btnLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+      document.getElementById('btnTwitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent('Te invito a la Presentación de Portafolios · Estudio de Casos T3 (Publicidad USACH) el 14 de enero de 2027, 08:15 hrs.')}&url=${encodeURIComponent(url)}`;
+      document.getElementById('btnEmail').href = `mailto:?subject=${encodeURIComponent('Presentación de Portafolios · Estudio de Casos T3 - USACH')}&body=${encodeURIComponent(text)}`;
+    }
+
+    publicUrlInput.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_PUBLIC_URL, publicUrlInput.value.trim());
+      tempUrlWarning.classList.toggle('visible', currentIsTemp && !publicUrlInput.value.trim());
+      updateShareLinks();
+    });
+
+    document.getElementById('btnCopyInvite').addEventListener('click', async () => {
+      await copyTextSafe(buildInvitationText());
+      showToast('Invitación completa copiada al portapapeles.');
+    });
+
+    document.getElementById('btnNativeShare').addEventListener('click', async () => {
+      const text = buildInvitationText();
+      const url = getShareUrl();
+      if (navigator.share) {
+        try {
+          const payload = {
+            title: 'Presentación de Portafolios · Estudio de Casos T3 | Publicidad USACH',
+            text
+          };
+          if (url) payload.url = url;
+          await navigator.share(payload);
+        } catch (err) {}
+      } else {
+        await copyTextSafe(text);
+        showToast('Invitación copiada (tu navegador no soporta compartir nativo).');
+      }
+    });
+
+    updateShareLinks();
+  </script>
+</body>
+</html>
